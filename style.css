@@ -1,0 +1,271 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --yellow: #f5c84c;
+    --dark: #28271f;
+    --cream: #fffdf5;
+    --muted: #8e8978;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    background-image:
+        radial-gradient(#e9dcae 0.8px, transparent 0.8px);
+    background-size: 25px 25px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 25px;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e9e2ce;
+    padding-bottom: 22px;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.tagline {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* INTRO */
+
+.duck-section {
+    max-width: 650px;
+    margin: 75px auto 90px;
+    text-align: center;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: #fff1bf;
+    color: #9b7412;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.intro h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(38px, 7vw, 58px);
+    font-weight: 800;
+    letter-spacing: -2.5px;
+    margin: 17px 0 10px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+/* DUCK CARD */
+
+.duck-card {
+    background: var(--white);
+    padding: 17px;
+    border-radius: 24px;
+    border: 1px solid #eee9d9;
+    box-shadow: 0 15px 50px #59491b12;
+    text-align: left;
+}
+
+.image-container {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    background: #f9f2df;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.2s, transform 0.3s;
+}
+
+.image-container img.changing {
+    opacity: 0;
+    transform: scale(0.96);
+}
+
+.image-label {
+    position: absolute;
+    bottom: 13px;
+    left: 13px;
+    background: #ffffffdd;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+/* INFO */
+
+.duck-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 8px;
+}
+
+.duck-status {
+    font-size: 9px;
+    color: var(--muted);
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.duck-info h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    margin-top: 4px;
+}
+
+.counter {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.counter span {
+    font-family: 'Outfit', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.counter small {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* BUTTON */
+
+button {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--dark);
+    border: none;
+    border-radius: 12px;
+    padding: 19px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #edba30;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px #e9b52c40;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+button:focus-visible {
+    outline: 3px solid #28271f;
+    outline-offset: 4px;
+}
+
+.hint {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    margin: 17px 0 5px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #e9e2ce;
+    padding: 23px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer span {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px 16px;
+    }
+
+    header {
+        padding-bottom: 17px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .tagline {
+        font-size: 11px;
+    }
+
+    .duck-section {
+        margin: 55px auto;
+    }
+
+    .image-container {
+        height: 270px;
+    }
+
+    .intro h1 {
+        letter-spacing: -1.5px;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
