@@ -700,14 +700,6 @@
 
         async function loadManifest() {
             try {
-                const response = await fetch("ducks.json");
-                if (!response.ok) throw new Error("Manifest unavailable");
-
-                const data = await response.json();
-
-                images = data.images || [];
-                gifs = data.gifs || [];
-
                 if (images.length) {
                     showRandom("image");
                 } else if (gifs.length) {
@@ -779,8 +771,7 @@
         document.getElementById("newDuckGif")
             .addEventListener("click", () => showRandom("gif"));
 
-        loadManifest();
-        // showRandom("image");
+        loadManifest(); // start with a random duck image
     </script>
 </body>
 </html>
