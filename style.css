@@ -2,11 +2,15 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --yellow: #f5c84c;
-    --dark: #28271f;
-    --cream: #fffdf5;
-    --muted: #8e8978;
-    --white: #ffffff;
+    --bg: #f4f0fa;
+    --card: #ffffff;
+    --text: #29213a;
+    --muted: #89809b;
+
+    --purple: #8962c7;
+    --purple-dark: #7046ad;
+
+    --border: #e9e1f2;
 }
 
 * {
@@ -16,36 +20,33 @@
 }
 
 body {
-    background: var(--cream);
-    color: var(--dark);
-    font-family: 'DM Sans', sans-serif;
     min-height: 100vh;
-    background-image:
-        radial-gradient(#e9dcae 0.8px, transparent 0.8px);
-    background-size: 25px 25px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
 }
 
 .container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 30px 25px;
+    width: 100%;
+    max-width: 1050px;
+    padding: 35px 25px;
 }
-
-/* HEADER */
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e9e2ce;
-    padding-bottom: 22px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
 }
 
 .logo {
     font-family: 'Outfit', sans-serif;
-    font-size: 24px;
     font-weight: 800;
-    letter-spacing: -1px;
+    font-size: 21px;
+    letter-spacing: -0.5px;
 }
 
 .tagline {
@@ -53,56 +54,49 @@ header {
     font-size: 13px;
 }
 
-/* INTRO */
-
 .duck-section {
     max-width: 650px;
-    margin: 75px auto 90px;
+    margin: 65px auto;
+}
+
+.intro {
     text-align: center;
+    margin-bottom: 30px;
 }
 
 .eyebrow {
-    display: inline-block;
-    background: #fff1bf;
-    color: #9b7412;
-    padding: 8px 15px;
-    border-radius: 30px;
-    font-size: 10px;
+    color: var(--purple);
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .intro h1 {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(38px, 7vw, 58px);
-    font-weight: 800;
-    letter-spacing: -2.5px;
-    margin: 17px 0 10px;
+    font-size: clamp(32px, 6vw, 48px);
+    margin: 12px 0;
+    letter-spacing: -1.5px;
 }
 
 .intro p {
     color: var(--muted);
     font-size: 15px;
-    margin-bottom: 35px;
 }
 
-/* DUCK CARD */
-
 .duck-card {
-    background: var(--white);
-    padding: 17px;
-    border-radius: 24px;
-    border: 1px solid #eee9d9;
-    box-shadow: 0 15px 50px #59491b12;
-    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 15px 50px rgba(40, 60, 40, 0.06);
 }
 
 .image-container {
-    position: relative;
     width: 100%;
-    height: 350px;
-    background: #f9f2df;
-    border-radius: 15px;
+    height: 380px;
+    position: relative;
+    background: #f0f2e9;
+    border-radius: 13px;
     overflow: hidden;
 }
 
@@ -110,118 +104,109 @@ header {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: opacity 0.2s, transform 0.3s;
+    transition: opacity 0.2s ease;
 }
 
 .image-container img.changing {
     opacity: 0;
-    transform: scale(0.96);
 }
 
 .image-label {
     position: absolute;
     bottom: 13px;
     left: 13px;
-    background: #ffffffdd;
     padding: 8px 12px;
+    background: rgba(255,255,255,0.9);
     border-radius: 7px;
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
 }
-
-/* INFO */
 
 .duck-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 23px 8px;
+    padding: 22px 5px;
 }
 
 .duck-status {
-    font-size: 9px;
-    color: var(--muted);
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.2px;
+    color: var(--muted);
+    letter-spacing: 1px;
 }
 
 .duck-info h2 {
     font-family: 'Outfit', sans-serif;
     font-size: 25px;
-    margin-top: 4px;
+    margin-top: 3px;
 }
 
 .counter {
     display: flex;
     flex-direction: column;
-    text-align: right;
+    align-items: flex-end;
 }
 
 .counter span {
     font-family: 'Outfit', sans-serif;
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 800;
+    color: var(--purple);
 }
 
 .counter small {
-    color: var(--muted);
     font-size: 9px;
-    font-weight: 700;
     letter-spacing: 1px;
+    color: var(--muted);
+    font-weight: 700;
 }
-
-/* BUTTON */
 
 button {
     width: 100%;
-    background: var(--yellow);
-    color: var(--dark);
     border: none;
-    border-radius: 12px;
-    padding: 19px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
+    padding: 17px;
+    border-radius: 10px;
+    background: var(--purple);
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    gap: 13px;
     transition: 0.2s;
 }
 
 button:hover {
-    background: #edba30;
+    background: var(--purple-dark);
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px #e9b52c40;
 }
 
-button:active {
-    transform: scale(0.98);
+.gif-button {
+    margin-top: 10px;
+    background: #aa7bd4;
 }
 
-button:focus-visible {
-    outline: 3px solid #28271f;
-    outline-offset: 4px;
+.gif-button:hover {
+    background: #8955b8;
 }
-
 .hint {
     text-align: center;
-    font-size: 11px;
     color: var(--muted);
-    margin: 17px 0 5px;
+    font-size: 11px;
+    margin-top: 18px;
 }
 
-/* FOOTER */
-
 footer {
-    border-top: 1px solid #e9e2ce;
-    padding: 23px 0;
     display: flex;
     justify-content: space-between;
-    gap: 15px;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
     color: var(--muted);
     font-size: 11px;
 }
@@ -231,41 +216,27 @@ footer span {
     letter-spacing: 1px;
 }
 
-/* MOBILE */
-
 @media (max-width: 600px) {
-
     .container {
-        padding: 20px 16px;
+        padding: 20px 15px;
     }
 
     header {
-        padding-bottom: 17px;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .tagline {
-        font-size: 11px;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .duck-section {
-        margin: 55px auto;
+        margin: 40px auto;
     }
 
     .image-container {
-        height: 270px;
-    }
-
-    .intro h1 {
-        letter-spacing: -1.5px;
+        height: 280px;
     }
 
     footer {
         flex-direction: column;
+        gap: 10px;
         text-align: center;
     }
 }
-
